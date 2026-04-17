@@ -41,28 +41,7 @@ def _path_regex():
 
 def _validate_scheme(value: str):
     """Validate scheme."""
-    # More schemes will be considered later.
-    return (
-        value
-        # fmt: off
-        in {
-            "ftp",
-            "ftps",
-            "git",
-            "http",
-            "https",
-            "irc",
-            "rtmp",
-            "rtmps",
-            "rtsp",
-            "sftp",
-            "ssh",
-            "telnet",
-        }
-        # fmt: on
-        if value
-        else False
-    )
+    pass
 
 
 def _confirm_ipv6_skip(value: str, skip_ipv6_addr: bool):

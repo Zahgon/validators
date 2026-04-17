@@ -72,31 +72,6 @@ def validator(func: Callable[..., Any]):
 
     @wraps(func)
     def wrapper(*args: Any, **kwargs: Any):
-        raise_validation_error = False
-        if "r_ve" in kwargs:
-            raise_validation_error = True
-            del kwargs["r_ve"]
-        if environ.get("RAISE_VALIDATION_ERROR", "False") == "True":
-            raise_validation_error = True
-
-        try:
-            if raise_validation_error:
-                if func(*args, **kwargs):
-                    return True
-                else:
-                    raise ValidationError(func, _func_args_as_dict(func, *args, **kwargs))
-            else:
-                return (
-                    True
-                    if func(*args, **kwargs)
-                    else ValidationError(func, _func_args_as_dict(func, *args, **kwargs))
-                )
-        except (ValueError, TypeError, UnicodeError) as exp:
-            if raise_validation_error:
-                raise ValidationError(
-                    func, _func_args_as_dict(func, *args, **kwargs), str(exp)
-                ) from exp
-            else:
-                return ValidationError(func, _func_args_as_dict(func, *args, **kwargs), str(exp))
+        pass
 
     return wrapper

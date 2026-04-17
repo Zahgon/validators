@@ -10,15 +10,11 @@ from .utils import validator
 
 
 def _file_url(value: str):
-    if not value.startswith("file:///"):
-        return False
-    return True
+    pass
 
 
 def _ipfs_url(value: str):
-    if not value.startswith("ipfs://"):
-        return False
-    return True
+    pass
 
 
 @validator
@@ -39,63 +35,4 @@ def uri(value: str, /):
         (Literal[True]): If `value` is a valid URI.
         (ValidationError): If `value` is an invalid URI.
     """
-    if not value:
-        return False
-
-    # TODO: work on various validations
-
-    # url
-    if any(
-        # fmt: off
-        value.startswith(item)
-        for item in {
-            "ftp",
-            "ftps",
-            "git",
-            "http",
-            "https",
-            "irc",
-            "rtmp",
-            "rtmps",
-            "rtsp",
-            "sftp",
-            "ssh",
-            "telnet",
-        }
-        # fmt: on
-    ):
-        return url(value)
-
-    # email
-    if value.startswith("mailto:"):
-        return email(value[len("mailto:") :])
-
-    # file
-    if value.startswith("file:"):
-        return _file_url(value)
-
-    # ipfs
-    if value.startswith("ipfs:"):
-        return _ipfs_url(value)
-
-    # magnet
-    if value.startswith("magnet:?"):
-        return True
-
-    # telephone
-    if value.startswith("tel:"):
-        return True
-
-    # data
-    if value.startswith("data:"):
-        return True
-
-    # urn
-    if value.startswith("urn:"):
-        return True
-
-    # urc
-    if value.startswith("urc:"):
-        return True
-
-    return False
+    pass
